@@ -1,366 +1,586 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Portafolio de Mauricio Caneo Catalán, desarrollador full stack JavaScript (React, Node.js) con experiencia en datos (Python, Pandas, SQL, web scraping). Santiago, Chile." />
+  <title>Mauricio Caneo — Desarrollador Full Stack</title>
+  <meta name="description" content="Portafolio de Mauricio Caneo Catalán, desarrollador Full Stack en Santiago, Chile. WordPress, WooCommerce, React, PHP, Laravel, Node.js y Python." />
   <meta name="author" content="Mauricio Caneo Catalán" />
-  <meta property="og:title" content="Mauricio Caneo Catalán — Desarrollador Full Stack" />
-  <meta property="og:description" content="Desarrollador Full Stack JavaScript (React, Node.js) con experiencia en datos (Python, Pandas, SQL, web scraping)." />
+  <meta name="theme-color" content="#070b14" />
+  <meta property="og:title" content="Mauricio Caneo — Desarrollador Full Stack" />
+  <meta property="og:description" content="Sitios WordPress y WooCommerce, software a medida con PHP y Laravel, APIs con Node.js y FastAPI, y automatización con Python." />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="es_CL" />
-  <title>Mauricio Caneo Catalán — Desarrollador Full Stack</title>
+  <meta property="og:url" content="https://mauripy.github.io/portfolio/" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <script>
+    document.documentElement.classList.add("js");
+    try {
+      var t = localStorage.getItem("theme");
+      if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
 
-  <header class="site-header" id="inicio">
+  <header class="site-header">
     <div class="header-inner">
-      <a class="logo" href="#inicio" aria-label="Mauricio Caneo Catalán, ir al inicio">
+      <a class="logo" href="#inicio" aria-label="Mauricio Caneo, ir al inicio">
         <span class="logo-mark" aria-hidden="true">MC</span>
-        <span class="logo-name">Mauricio Caneo</span>
+        <span class="logo-name">Mauricio<span class="logo-dot">.</span></span>
       </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="sitio-nav" aria-label="Abrir menú">
-        <span class="nav-toggle-bar"></span>
-        <span class="nav-toggle-bar"></span>
-        <span class="nav-toggle-bar"></span>
-      </button>
       <nav id="sitio-nav" class="sitio-nav" aria-label="Principal">
         <ul>
           <li><a href="#sobre-mi">Sobre mí</a></li>
-          <li><a href="#habilidades">Habilidades</a></li>
+          <li><a href="#stack">Stack</a></li>
           <li><a href="#experiencia">Experiencia</a></li>
           <li><a href="#proyectos">Proyectos</a></li>
           <li><a href="#educacion">Educación</a></li>
-          <li><a href="#contacto">Contacto</a></li>
+          <li><a href="#contacto" class="nav-cta">Contacto</a></li>
         </ul>
       </nav>
+      <div class="header-tools">
+        <button class="theme-toggle" type="button" aria-label="Cambiar a tema claro">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        </button>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="sitio-nav" aria-label="Abrir menú">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
   </header>
 
   <main id="contenido">
-    <section class="hero" aria-labelledby="nombre">
+    <!-- HERO -->
+    <section class="hero" id="inicio" aria-labelledby="nombre">
+      <canvas class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-blob blob-a" aria-hidden="true"></div>
+      <div class="hero-blob blob-b" aria-hidden="true"></div>
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+
       <div class="hero-inner">
-        <p class="hero-kicker">Santiago, Chile</p>
-        <h1 id="nombre">Mauricio Caneo Catalán</h1>
-        <p class="hero-headline">Desarrollador Full Stack JavaScript (React, Node.js) con experiencia en datos (Python, Pandas, SQL, web scraping).</p>
-        <p class="hero-lead">Recientemente graduado de un bootcamp full stack y estudiante de Ingeniería Civil en Informática y Telecomunicaciones. Enfoque analítico, planificación y trabajo en equipo.</p>
-        <div class="hero-actions">
-          <a class="btn btn-solid" href="MauricioCaneo_CV_2026.pdf" download>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>
-            Descargar CV
-          </a>
-          <a class="btn btn-outline" href="https://github.com/MauriPy" target="_blank" rel="noopener noreferrer">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.52 2.87 8.36 6.84 9.72.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.94.85.09-.67.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.27 2.75 1.05A9.2 9.2 0 0 1 12 6.84c.85 0 1.7.12 2.5.34 1.9-1.32 2.74-1.05 2.74-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.8-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.04 10.04 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg>
-            GitHub
-          </a>
-          <a class="btn btn-outline" href="#contacto">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>
-            Contacto
-          </a>
+        <div class="hero-copy">
+          <p class="status-pill intro" style="--d:0">
+            <span class="pulse" aria-hidden="true"></span>
+            Disponible · Remoto / híbrido / presencial
+          </p>
+          <p class="hero-hello intro" style="--d:1">Hola, soy</p>
+          <h1 id="nombre" class="hero-name intro" style="--d:2">
+            <span class="split">Mauricio</span>
+            <span class="split gradient-text">Caneo Catalán</span>
+          </h1>
+          <p class="hero-role intro" style="--d:3">
+            <span class="role-prefix">&gt;</span>
+            <span class="typed" data-words='["Desarrollador Full Stack","WordPress & WooCommerce","React · Node.js · PHP","Laravel & software a medida","Automatización con Python"]'>Desarrollador Full Stack</span><span class="caret" aria-hidden="true"></span>
+          </p>
+          <p class="hero-lead intro" style="--d:4">
+            Construyo sitios, tiendas y software a medida que funcionan en producción. Hoy en <strong>Killtro</strong> y cofundador de <strong>GemeLab</strong>, el estudio web que armé con mi hermano gemelo.
+          </p>
+          <div class="hero-actions intro" style="--d:5">
+            <a class="btn btn-solid magnetic" href="#proyectos">
+              Ver proyectos
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn-ghost magnetic" href="MauricioCaneo_CV_2026.pdf" download>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>
+              Descargar CV
+            </a>
+          </div>
+          <ul class="hero-social intro" style="--d:6" aria-label="Redes">
+            <li><a href="https://github.com/MauriPy" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.52 2.87 8.36 6.84 9.72.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.94.85.09-.67.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.27 2.75 1.05A9.2 9.2 0 0 1 12 6.84c.85 0 1.7.12 2.5.34 1.9-1.32 2.74-1.05 2.74-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.8-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.04 10.04 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg>
+            </a></li>
+            <li><a href="https://www.linkedin.com/in/mauricio-alberto-caneo-catalan-577a2a258/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+            </a></li>
+            <li><a href="mailto:mcaneoc@gmail.com" aria-label="Correo">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            </a></li>
+            <li><a href="https://gemelab.cl" target="_blank" rel="noopener noreferrer" aria-label="GemeLab">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+            </a></li>
+          </ul>
+        </div>
+
+        <div class="hero-visual intro" style="--d:3" aria-hidden="true">
+          <div class="code-card tilt">
+            <div class="code-head">
+              <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+              <span class="code-file">mauricio.js</span>
+            </div>
+<pre class="code-body"><code><span class="k">const</span> <span class="v">mauricio</span> = {
+  <span class="p">rol</span>: <span class="s">"Full Stack Developer"</span>,
+  <span class="p">ubicacion</span>: <span class="s">"Santiago, Chile"</span>,
+  <span class="p">trabajo</span>: [<span class="s">"Killtro"</span>, <span class="s">"GemeLab"</span>],
+  <span class="p">stack</span>: [
+    <span class="s">"WordPress"</span>, <span class="s">"React"</span>,
+    <span class="s">"PHP"</span>, <span class="s">"Laravel"</span>,
+    <span class="s">"Node.js"</span>, <span class="s">"Python"</span>
+  ],
+  <span class="p">cafe</span>: <span class="n">Infinity</span>,
+  <span class="f">construir</span>(<span class="v">idea</span>) {
+    <span class="k">return</span> <span class="v">idea</span>.<span class="f">enProduccion</span>(); <span class="c">// 🚀</span>
+  }
+};</code></pre>
+          </div>
+          <div class="float-chip chip-1">⚡ WooCommerce</div>
+          <div class="float-chip chip-2">⚛️ React</div>
+          <div class="float-chip chip-3">🐍 Python</div>
         </div>
       </div>
+
+      <a class="scroll-hint" href="#sobre-mi" aria-label="Bajar a Sobre mí">
+        <span class="mouse"><span class="wheel"></span></span>
+      </a>
     </section>
 
+    <!-- SOBRE MÍ -->
     <section class="section" id="sobre-mi" aria-labelledby="sobre-mi-titulo">
       <div class="section-inner">
-        <p class="section-kicker">Perfil</p>
-        <h2 id="sobre-mi-titulo">Sobre mí</h2>
+        <header class="section-head reveal">
+          <p class="kicker"><span>01</span> Perfil</p>
+          <h2 id="sobre-mi-titulo">Sobre mí</h2>
+        </header>
         <div class="about-grid">
-          <div class="about-text">
-            <p>Soy desarrollador full stack, recientemente graduado de un bootcamp, con conocimientos de HTML, CSS, JavaScript, React y Node.js. Tengo experiencia en análisis de datos con Python y Pandas, y en técnicas de web scraping. Mi enfoque analítico me permite transformar datos en información valiosa y aplicable.</p>
-            <p>Destaco por mi capacidad de planificación y organización, lo que me permite gestionar proyectos de manera efectiva. Soy proactivo y tengo una sólida autoconfianza, lo que me impulsa a asumir retos con perseverancia y orientado a resultados. Disfruto del trabajo en equipo y estoy comprometido con alcanzar los objetivos de forma eficiente.</p>
-            <p>Hoy estudio Ingeniería Civil en Informática y Telecomunicaciones en la Universidad Finis Terrae, en Santiago, Chile.</p>
-          </div>
-          <aside class="about-aside" aria-label="Datos de contacto resumidos">
-            <dl>
-              <div>
-                <dt>Ubicación</dt>
-                <dd>Santiago, Chile</dd>
-              </div>
-              <div>
-                <dt>Idiomas</dt>
-                <dd>Español · Inglés</dd>
-              </div>
-              <div>
-                <dt>GitHub</dt>
-                <dd><a href="https://github.com/MauriPy" target="_blank" rel="noopener noreferrer">MauriPy</a></dd>
-              </div>
-              <div>
-                <dt>Correo</dt>
-                <dd><a href="mailto:mcaneoc@gmail.com">mcaneoc@gmail.com</a></dd>
-              </div>
+          <div class="about-text reveal">
+            <p class="about-big">Desarrollador web y Full Stack con <mark>más de un año de experiencia profesional</mark>, egresado de Ingeniería Civil en Informática y Telecomunicaciones.</p>
+            <p>Desarrollo sitios en WordPress (WooCommerce, Elementor, Bricks, ACF) y software a medida con PHP, Laravel y MySQL. También construyo APIs REST con Node.js y FastAPI, y automatizo procesos y análisis de datos con Python, Pandas y SQL.</p>
+            <p>Trabajo con Scrum y Git, y uso a diario herramientas de IA (ChatGPT, Cursor, Claude) para programar más rápido, siempre revisando y probando el código generado.</p>
+            <dl class="about-facts">
+              <div><dt>Ubicación</dt><dd>Maipú, Santiago</dd></div>
+              <div><dt>Modalidad</dt><dd>Remoto · híbrido · presencial</dd></div>
+              <div><dt>Disponibilidad</dt><dd>1 semana</dd></div>
+              <div><dt>Idiomas</dt><dd>Español nativo · Inglés intermedio</dd></div>
             </dl>
-          </aside>
+          </div>
+          <div class="stats">
+            <article class="stat reveal spotlight" style="--i:0">
+              <p class="stat-num"><span class="count" data-to="1">0</span><span class="stat-suffix">+</span></p>
+              <p class="stat-label">año de experiencia profesional</p>
+            </article>
+            <article class="stat reveal spotlight" style="--i:1">
+              <p class="stat-num"><span class="stat-suffix">~</span><span class="count" data-to="7">0</span></p>
+              <p class="stat-label">sitios publicados para clientes</p>
+            </article>
+            <article class="stat reveal spotlight" style="--i:2">
+              <p class="stat-num"><span class="count" data-to="15000" data-format="es">0</span></p>
+              <p class="stat-label">documentos descargados por ejecución con Python</p>
+            </article>
+            <article class="stat reveal spotlight" style="--i:3">
+              <p class="stat-num"><span class="stat-suffix">~</span><span class="count" data-to="20">0</span><span class="stat-suffix">h</span></p>
+              <p class="stat-label">de trabajo manual ahorradas al día</p>
+            </article>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section section-alt" id="habilidades" aria-labelledby="habilidades-titulo">
+    <!-- STACK -->
+    <section class="section section-alt" id="stack" aria-labelledby="stack-titulo">
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>JavaScript</span><span>React</span><span>PHP</span><span>Laravel</span><span>WordPress</span><span>WooCommerce</span><span>Node.js</span><span>FastAPI</span><span>Python</span><span>Pandas</span><span>MySQL</span><span>Docker</span><span>Git</span><span>Elementor</span><span>Bricks</span><span>AWS S3</span>
+          <span>JavaScript</span><span>React</span><span>PHP</span><span>Laravel</span><span>WordPress</span><span>WooCommerce</span><span>Node.js</span><span>FastAPI</span><span>Python</span><span>Pandas</span><span>MySQL</span><span>Docker</span><span>Git</span><span>Elementor</span><span>Bricks</span><span>AWS S3</span>
+        </div>
+      </div>
       <div class="section-inner">
-        <p class="section-kicker">Tecnologías</p>
-        <h2 id="habilidades-titulo">Habilidades</h2>
-        <p class="section-intro">Competencias incluidas en mi currículum, agrupadas por área.</p>
+        <header class="section-head reveal">
+          <p class="kicker"><span>02</span> Tecnologías</p>
+          <h2 id="stack-titulo">Stack</h2>
+          <p class="section-intro">Las herramientas con las que trabajo día a día, agrupadas por área.</p>
+        </header>
         <div class="skills-grid">
-          <article class="skill-group">
+          <article class="skill-card reveal spotlight" style="--i:0">
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg>
+            </div>
+            <h3>Lenguajes</h3>
+            <ul class="tags"><li>JavaScript</li><li>Python</li><li>PHP</li><li>MySQL</li><li>SQL</li><li>HTML5</li><li>CSS3</li><li>R</li></ul>
+          </article>
+          <article class="skill-card reveal spotlight" style="--i:1">
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
+            </div>
             <h3>Frontend</h3>
-            <ul>
-              <li>HTML</li>
-              <li>CSS</li>
-              <li>JavaScript</li>
-              <li>React</li>
-              <li>Bootstrap</li>
-            </ul>
+            <ul class="tags"><li>React</li><li>Bootstrap</li><li>WordPress</li><li>WooCommerce</li><li>Elementor</li><li>Bricks Builder</li><li>ACF</li></ul>
           </article>
-          <article class="skill-group">
-            <h3>Backend</h3>
-            <ul>
-              <li>Node.js</li>
-              <li>Python</li>
-              <li>Django</li>
-            </ul>
+          <article class="skill-card reveal spotlight" style="--i:2">
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/><path d="M7 6.5h.01M7 17.5h.01"/></svg>
+            </div>
+            <h3>Backend y APIs</h3>
+            <ul class="tags"><li>Node.js</li><li>Laravel</li><li>FastAPI</li><li>Django</li><li>APIs REST</li><li>APIs externas</li></ul>
           </article>
-          <article class="skill-group">
+          <article class="skill-card reveal spotlight" style="--i:3">
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>
+            </div>
             <h3>Datos</h3>
-            <ul>
-              <li>Pandas</li>
-              <li>SQL</li>
-              <li>Web scraping</li>
-              <li>Excel</li>
-              <li>Power BI</li>
-              <li>Looker Studio</li>
-              <li>R</li>
-            </ul>
+            <ul class="tags"><li>Pandas</li><li>Web scraping</li><li>ETL</li><li>Calidad de datos</li><li>Excel</li><li>Power BI</li><li>Looker Studio</li></ul>
           </article>
-          <article class="skill-group">
+          <article class="skill-card reveal spotlight" style="--i:4">
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6Z"/></svg>
+            </div>
             <h3>Herramientas</h3>
-            <ul>
-              <li>Git</li>
-              <li>R-Studio</li>
-              <li>S3-Browser</li>
-              <li>ETL</li>
-              <li>Matlab</li>
-              <li>Unreal Engine 4</li>
-            </ul>
+            <ul class="tags"><li>Git</li><li>GitHub</li><li>GitHub Pages</li><li>Docker</li><li>AWS S3</li><li>RStudio</li></ul>
+          </article>
+          <article class="skill-card reveal spotlight" style="--i:5">
+            <div class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3ZM19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9L19 16Z"/></svg>
+            </div>
+            <h3>Metodologías e IA</h3>
+            <ul class="tags"><li>Scrum</li><li>Dailies</li><li>Sprint planning</li><li>ChatGPT</li><li>Cursor</li><li>Claude</li></ul>
           </article>
         </div>
       </div>
     </section>
 
+    <!-- EXPERIENCIA -->
     <section class="section" id="experiencia" aria-labelledby="experiencia-titulo">
       <div class="section-inner">
-        <p class="section-kicker">Trayectoria</p>
-        <h2 id="experiencia-titulo">Experiencia</h2>
+        <header class="section-head reveal">
+          <p class="kicker"><span>03</span> Trayectoria</p>
+          <h2 id="experiencia-titulo">Experiencia</h2>
+        </header>
         <ol class="timeline">
-          <li class="timeline-item">
-            <article>
-              <p class="item-meta">Team Core</p>
-              <h3>Data Quality Analyst</h3>
+          <li class="timeline-line" aria-hidden="true"><span class="timeline-fill"></span></li>
+          <li class="tl-item reveal">
+            <article class="tl-card spotlight">
+              <header class="tl-head">
+                <div>
+                  <h3>Desarrollador Web / WordPress</h3>
+                  <p class="tl-company">Killtro</p>
+                </div>
+                <p class="tl-date"><span class="live-dot" aria-hidden="true"></span>ago 2025 — actualidad</p>
+              </header>
               <ul>
-                <li>Programación en Python y desarrollo de scripts ad hoc en Python y R-Studio.</li>
-                <li>Desarrollo de web scraping ad hoc y utilización de dataframes.</li>
-                <li>Análisis de datos, verificación de calidad y subida de datos al ETL.</li>
-                <li>Utilización de S3-Browser y Excel a nivel intermedio-avanzado.</li>
-                <li>Soporte de tickets.</li>
+                <li>Desarrollo sitios en WordPress y tiendas e-commerce con WooCommerce; diseño con Elementor y Bricks.</li>
+                <li>A cargo de <a href="https://myzoo.cl" target="_blank" rel="noopener noreferrer">myzoo.cl</a>, <a href="https://clientes.cgce.cl" target="_blank" rel="noopener noreferrer">clientes.cgce.cl</a> y <a href="https://gotims.cl" target="_blank" rel="noopener noreferrer">gotims.cl</a>, entre otros.</li>
+                <li>Software a medida para clientes con PHP, Laravel, MySQL y ACF.</li>
+                <li>Soporte y ajustes en sitios web de clientes.</li>
               </ul>
+              <ul class="tags tags-sm"><li>WordPress</li><li>WooCommerce</li><li>PHP</li><li>Laravel</li><li>MySQL</li></ul>
             </article>
           </li>
-          <li class="timeline-item">
-            <article>
-              <p class="item-meta">Proyecto integrador · Generation · JavaScript Full Stack</p>
-              <h3>Desarrollador en «Chelenko Lodge»</h3>
+          <li class="tl-item reveal">
+            <article class="tl-card spotlight">
+              <header class="tl-head">
+                <div>
+                  <h3>Desarrollador Independiente (Full Stack)</h3>
+                  <p class="tl-company">GemeLab · Freelance</p>
+                </div>
+                <p class="tl-date"><span class="live-dot" aria-hidden="true"></span>actualidad</p>
+              </header>
               <ul>
-                <li>Desarrollo de funcionalidades en JavaScript, Node.js y React.</li>
-                <li>Integración de APIs y generación de servicios para obtener y disponibilizar datos.</li>
-                <li>Uso de Git para el control de versiones y la colaboración en equipo.</li>
-                <li>Facilitación de reuniones diarias, planificación de sprints, coordinación y seguimiento del progreso del equipo.</li>
-                <li>Resolución de problemas técnicos y propuesta de soluciones.</li>
+                <li>Cerca de 7 sitios publicados para clientes de distintos rubros, varios hoy en producción.</li>
+                <li>Gestiono cada proyecto de punta a punta: diseño, desarrollo, despliegue y hosting.</li>
+                <li>En <a href="https://gemelab.cl" target="_blank" rel="noopener noreferrer">gemelab.cl</a>, estudio que cofundé con mi hermano gemelo, publico ocho demos de sitios para PyMEs.</li>
               </ul>
+              <ul class="tags tags-sm"><li>React</li><li>WordPress</li><li>WooCommerce</li><li>Hosting</li></ul>
             </article>
           </li>
-          <li class="timeline-item">
-            <article>
-              <p class="item-meta">Universidad Finis Terrae</p>
-              <h3>Proyecto de investigación</h3>
+          <li class="tl-item reveal">
+            <article class="tl-card spotlight">
+              <header class="tl-head">
+                <div>
+                  <h3>Desarrollador Full Stack JavaScript</h3>
+                  <p class="tl-company">Chelenko Lodge · Bootcamp Generation Chile</p>
+                </div>
+                <p class="tl-date">ago 2024 — dic 2024</p>
+              </header>
               <ul>
-                <li>Programación en Python, automatizaciones y utilización de dataframes.</li>
-                <li>Web scraping, request y descarga de documentos, incluida la descarga masiva de archivos.</li>
-                <li>Trabajo en grupo.</li>
+                <li>API para integrar y sincronizar Booking.com y otros portales de reservas, evitando dobles reservas por concurrencia.</li>
+                <li>Funcionalidades con JavaScript, React y Node.js, y servicios REST para obtener y disponibilizar datos.</li>
+                <li>Facilité dailies y sprint planning (Scrum), coordinando al equipo con Git y GitHub.</li>
               </ul>
+              <ul class="tags tags-sm"><li>React</li><li>Node.js</li><li>APIs REST</li><li>Scrum</li></ul>
             </article>
           </li>
-          <li class="timeline-item">
-            <article>
-              <p class="item-meta">SERNAC</p>
-              <h3>Creación de videojuego para celular</h3>
+          <li class="tl-item reveal">
+            <article class="tl-card spotlight">
+              <header class="tl-head">
+                <div>
+                  <h3>Data Quality Analyst</h3>
+                  <p class="tl-company">Team Core</p>
+                </div>
+                <p class="tl-date">feb 2023 — abr 2023</p>
+              </header>
               <ul>
-                <li>Programación en Unreal Engine 4.</li>
-                <li>Trabajo en grupo.</li>
+                <li>Calidad de datos de cerca de 30 clientes, verificándolos y cargándolos al proceso ETL desde AWS S3.</li>
+                <li>Scripts ad hoc en Python y R para web scraping, limpieza y validación con dataframes.</li>
+                <li>Tickets de soporte y análisis de datos en Excel intermedio-avanzado.</li>
               </ul>
+              <ul class="tags tags-sm"><li>Python</li><li>R</li><li>ETL</li><li>AWS S3</li></ul>
+            </article>
+          </li>
+          <li class="tl-item reveal">
+            <article class="tl-card spotlight">
+              <header class="tl-head">
+                <div>
+                  <h3>Proyecto de Investigación</h3>
+                  <p class="tl-company">Universidad Finis Terrae</p>
+                </div>
+                <p class="tl-date">ago 2022 — sep 2022</p>
+              </header>
+              <ul>
+                <li>Automaticé con Python la descarga masiva de ~15.000 documentos por ejecución.</li>
+                <li>Búsquedas de 3–4 horas (≈7 diarias) pasaron a una ejecución automatizada: hasta ~20 horas de trabajo manual ahorradas al día.</li>
+              </ul>
+              <ul class="tags tags-sm"><li>Python</li><li>requests</li><li>Web scraping</li></ul>
             </article>
           </li>
         </ol>
       </div>
     </section>
 
+    <!-- PROYECTOS -->
     <section class="section section-alt" id="proyectos" aria-labelledby="proyectos-titulo">
       <div class="section-inner">
-        <p class="section-kicker">Portafolio</p>
-        <h2 id="proyectos-titulo">Proyectos</h2>
-        <p class="section-intro">Repositorios públicos en <a href="https://github.com/MauriPy" target="_blank" rel="noopener noreferrer">github.com/MauriPy</a> que muestran trabajo aplicado.</p>
-        <div class="projects-grid">
-          <article class="project-card">
-            <p class="item-meta">2026 · Python, FastAPI, C++, HTML</p>
-            <h3>Valorant Stat Phone</h3>
-            <p>Dispositivo ESP32-C3 con pantalla OLED que muestra el KDA de la última partida de Valorant. Incluye backend en FastAPI, emparejamiento del dispositivo e inicio de sesión con Riot (RSO).</p>
-            <p class="project-links">
-              <a href="https://github.com/MauriPy/valorant-stat-phone" target="_blank" rel="noopener noreferrer">
-                Código en GitHub
-                <span class="sr-only"> (se abre en una pestaña nueva)</span>
-              </a>
-              <a href="https://mauripy.github.io/valorant-stat-phone/" target="_blank" rel="noopener noreferrer">
-                Sitio en GitHub Pages
-                <span class="sr-only"> (se abre en una pestaña nueva)</span>
-              </a>
-            </p>
-          </article>
-          <article class="project-card">
-            <p class="item-meta">2024 · HTML, CSS, JavaScript, Bootstrap</p>
-            <h3>Kode Fu Pandas</h3>
-            <p>Sitio blog del equipo Kode Fu Pandas, de la Cohorte 15 de Generation Chile. Incluye páginas de inicio, sobre nosotros, servicios y contacto, construidas con HTML, CSS, JavaScript y Bootstrap.</p>
-            <p class="project-links">
-              <a href="https://github.com/MauriPy/ProyectoIntegrador" target="_blank" rel="noopener noreferrer">
-                Código en GitHub
-                <span class="sr-only"> (se abre en una pestaña nueva)</span>
-              </a>
-            </p>
-          </article>
+        <header class="section-head reveal">
+          <p class="kicker"><span>04</span> Portafolio</p>
+          <h2 id="proyectos-titulo">Proyectos</h2>
+          <p class="section-intro">Sitios en producción, proyectos personales y demos. Más código en <a href="https://github.com/MauriPy" target="_blank" rel="noopener noreferrer">github.com/MauriPy</a>.</p>
+        </header>
+
+        <div class="filters reveal" role="group" aria-label="Filtrar proyectos">
+          <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">Todos</button>
+          <button type="button" class="filter" data-filter="cliente" aria-pressed="false">Clientes</button>
+          <button type="button" class="filter" data-filter="personal" aria-pressed="false">Personales</button>
+          <button type="button" class="filter" data-filter="demo" aria-pressed="false">Demos</button>
         </div>
 
-        <h3 class="projects-subhead" id="sitios-demo">Sitios demo</h3>
-        <p class="section-intro">Tres sitios de ejemplo para mostrar el tipo de web que puedo construir para una institución, una tienda o una pyme. No corresponden a clientes reales ni a negocios en operación.</p>
-        <div class="demos-grid">
-          <article class="project-card project-card-demo">
-            <a class="project-thumb" href="https://mauripy.github.io/demo-institucional/" target="_blank" rel="noopener noreferrer">
-              <img src="imagenes/demo-institucional.jpg" width="960" height="600" alt="Captura del sitio demo institucional AULEA" />
+        <div class="projects-grid">
+          <article class="project-card reveal tilt" data-cat="cliente">
+            <a class="project-thumb thumb-browser" href="https://gemelab.cl" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+              <span class="browser-bar"><i></i><i></i><i></i><span>gemelab.cl</span></span>
+              <span class="thumb-art art-gemelab"><span class="thumb-title">GemeLab</span><span class="thumb-sub">Estudio web</span></span>
             </a>
             <div class="project-body">
-              <p class="item-meta"><span class="demo-badge">Sitio demo</span> Sitio institucional</p>
-              <h3>AULEA</h3>
-              <p>Sitio institucional de ejemplo para un programa de liderazgo pedagógico, evaluación para el aprendizaje y convivencia escolar en comunidades educativas de Chile.</p>
+              <p class="project-meta"><span class="badge badge-live">En producción</span> Estudio propio</p>
+              <h3>GemeLab</h3>
+              <p>Estudio web que cofundé con mi hermano gemelo. Ocho demos de sitios para PyMEs: tienda, landing, carta, reservas y más.</p>
+              <ul class="tags tags-sm"><li>React</li><li>WordPress</li><li>Hosting</li></ul>
+              <p class="project-links"><a href="https://gemelab.cl" target="_blank" rel="noopener noreferrer">Visitar sitio <span aria-hidden="true">↗</span><span class="sr-only"> (se abre en una pestaña nueva)</span></a></p>
+            </div>
+          </article>
+
+          <article class="project-card reveal tilt" data-cat="cliente">
+            <a class="project-thumb thumb-browser" href="https://myzoo.cl" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+              <span class="browser-bar"><i></i><i></i><i></i><span>myzoo.cl</span></span>
+              <span class="thumb-art art-myzoo"><span class="thumb-title">MyZoo</span><span class="thumb-sub">Tienda WooCommerce</span></span>
+            </a>
+            <div class="project-body">
+              <p class="project-meta"><span class="badge badge-live">En producción</span> Killtro</p>
+              <h3>MyZoo</h3>
+              <p>Tienda e-commerce en WooCommerce: catálogo, carrito y pagos, con diseño en Elementor/Bricks y soporte continuo.</p>
+              <ul class="tags tags-sm"><li>WooCommerce</li><li>WordPress</li><li>PHP</li></ul>
+              <p class="project-links"><a href="https://myzoo.cl" target="_blank" rel="noopener noreferrer">Visitar sitio <span aria-hidden="true">↗</span><span class="sr-only"> (se abre en una pestaña nueva)</span></a></p>
+            </div>
+          </article>
+
+          <article class="project-card reveal tilt" data-cat="cliente">
+            <a class="project-thumb thumb-browser" href="https://gotims.cl" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+              <span class="browser-bar"><i></i><i></i><i></i><span>gotims.cl</span></span>
+              <span class="thumb-art art-gotims"><span class="thumb-title">GoTims</span><span class="thumb-sub">Mejora continua</span></span>
+            </a>
+            <div class="project-body">
+              <p class="project-meta"><span class="badge badge-live">En producción</span> Killtro</p>
+              <h3>GoTims</h3>
+              <p>Plataforma de transformación y mejora continua para organizaciones, desarrollada y mantenida en WordPress.</p>
+              <ul class="tags tags-sm"><li>WordPress</li><li>ACF</li><li>PHP</li></ul>
+              <p class="project-links"><a href="https://gotims.cl" target="_blank" rel="noopener noreferrer">Visitar sitio <span aria-hidden="true">↗</span><span class="sr-only"> (se abre en una pestaña nueva)</span></a></p>
+            </div>
+          </article>
+
+          <article class="project-card reveal tilt" data-cat="cliente">
+            <a class="project-thumb thumb-browser" href="https://clientes.cgce.cl" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+              <span class="browser-bar"><i></i><i></i><i></i><span>clientes.cgce.cl</span></span>
+              <span class="thumb-art art-cgce"><span class="thumb-title">CGCE</span><span class="thumb-sub">Portal de clientes</span></span>
+            </a>
+            <div class="project-body">
+              <p class="project-meta"><span class="badge badge-live">En producción</span> Killtro</p>
+              <h3>Portal clientes CGCE</h3>
+              <p>Portal de clientes construido sobre WooCommerce, con acceso y gestión para los usuarios de la empresa.</p>
+              <ul class="tags tags-sm"><li>WooCommerce</li><li>WordPress</li></ul>
+              <p class="project-links"><a href="https://clientes.cgce.cl" target="_blank" rel="noopener noreferrer">Visitar sitio <span aria-hidden="true">↗</span><span class="sr-only"> (se abre en una pestaña nueva)</span></a></p>
+            </div>
+          </article>
+
+          <article class="project-card reveal tilt" data-cat="personal">
+            <a class="project-thumb thumb-browser" href="https://mauripy.github.io/valorant-stat-phone/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+              <span class="browser-bar"><i></i><i></i><i></i><span>ESP32-C3 · OLED</span></span>
+              <span class="thumb-art art-valorant"><span class="oled"><span>KDA</span><b>24/7/11</b></span></span>
+            </a>
+            <div class="project-body">
+              <p class="project-meta"><span class="badge">2026</span> Hardware + backend</p>
+              <h3>Valorant Stat Phone</h3>
+              <p>Dispositivo ESP32-C3 con pantalla OLED que muestra el KDA de tu última partida. Backend en FastAPI, emparejamiento del dispositivo e inicio de sesión con Riot (RSO).</p>
+              <ul class="tags tags-sm"><li>FastAPI</li><li>Python</li><li>C++</li></ul>
               <p class="project-links">
-                <a href="https://mauripy.github.io/demo-institucional/" target="_blank" rel="noopener noreferrer">
-                  Sitio demo
-                  <span class="sr-only"> de AULEA (se abre en una pestaña nueva)</span>
-                </a>
+                <a href="https://github.com/MauriPy/valorant-stat-phone" target="_blank" rel="noopener noreferrer">Código <span aria-hidden="true">↗</span><span class="sr-only"> (se abre en una pestaña nueva)</span></a>
+                <a href="https://mauripy.github.io/valorant-stat-phone/" target="_blank" rel="noopener noreferrer">Sitio <span aria-hidden="true">↗</span><span class="sr-only"> (se abre en una pestaña nueva)</span></a>
               </p>
             </div>
           </article>
-          <article class="project-card project-card-demo">
-            <a class="project-thumb" href="https://mauripy.github.io/demo-tienda/" target="_blank" rel="noopener noreferrer">
-              <img src="imagenes/demo-tienda.jpg" width="960" height="600" alt="Captura de la tienda online demo Quillay" />
+
+          <article class="project-card reveal tilt" data-cat="personal">
+            <div class="project-thumb thumb-browser" aria-hidden="true">
+              <span class="browser-bar"><i></i><i></i><i></i><span>api/reservas/sync</span></span>
+              <span class="thumb-art art-chelenko"><span class="thumb-title">Chelenko Lodge</span><span class="thumb-sub">Sync de reservas</span></span>
+            </div>
+            <div class="project-body">
+              <p class="project-meta"><span class="badge">2024</span> Bootcamp Generation</p>
+              <h3>API de reservas Chelenko Lodge</h3>
+              <p>Integración y sincronización con Booking.com y otros portales para evitar dobles reservas por concurrencia. Trabajo en equipo con Scrum.</p>
+              <ul class="tags tags-sm"><li>Node.js</li><li>React</li><li>REST</li></ul>
+            </div>
+          </article>
+
+          <article class="project-card reveal tilt" data-cat="demo">
+            <a class="project-thumb" href="https://mauripy.github.io/demo-tienda/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+              <img src="imagenes/demo-tienda.jpg" width="960" height="600" alt="" loading="lazy" />
             </a>
             <div class="project-body">
-              <p class="item-meta"><span class="demo-badge">Sitio demo</span> Tienda online</p>
+              <p class="project-meta"><span class="badge badge-demo">Demo</span> Tienda online</p>
               <h3>Quillay</h3>
-              <p>Tienda online de ejemplo de ropa confeccionada en Chile, con catálogo y medios de pago ilustrativos. No se realizan cobros ni envíos reales.</p>
-              <p class="project-links">
-                <a href="https://mauripy.github.io/demo-tienda/" target="_blank" rel="noopener noreferrer">
-                  Sitio demo
-                  <span class="sr-only"> de Quillay (se abre en una pestaña nueva)</span>
-                </a>
-              </p>
+              <p>Tienda online de ejemplo de ropa confeccionada en Chile, con catálogo y medios de pago ilustrativos.</p>
+              <ul class="tags tags-sm"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+              <p class="project-links"><a href="https://mauripy.github.io/demo-tienda/" target="_blank" rel="noopener noreferrer">Ver demo <span aria-hidden="true">↗</span><span class="sr-only"> de Quillay (se abre en una pestaña nueva)</span></a></p>
             </div>
           </article>
-          <article class="project-card project-card-demo">
-            <a class="project-thumb" href="https://mauripy.github.io/demo-landing-pyme/" target="_blank" rel="noopener noreferrer">
-              <img src="imagenes/demo-landing-pyme.jpg" width="960" height="600" alt="Captura de la landing demo Horno Pajaritos" />
+
+          <article class="project-card reveal tilt" data-cat="demo">
+            <a class="project-thumb" href="https://mauripy.github.io/demo-institucional/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+              <img src="imagenes/demo-institucional.jpg" width="960" height="600" alt="" loading="lazy" />
             </a>
             <div class="project-body">
-              <p class="item-meta"><span class="demo-badge">Sitio demo</span> Landing para pyme</p>
+              <p class="project-meta"><span class="badge badge-demo">Demo</span> Sitio institucional</p>
+              <h3>AULEA</h3>
+              <p>Sitio institucional de ejemplo para un programa de liderazgo pedagógico y convivencia escolar.</p>
+              <ul class="tags tags-sm"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+              <p class="project-links"><a href="https://mauripy.github.io/demo-institucional/" target="_blank" rel="noopener noreferrer">Ver demo <span aria-hidden="true">↗</span><span class="sr-only"> de AULEA (se abre en una pestaña nueva)</span></a></p>
+            </div>
+          </article>
+
+          <article class="project-card reveal tilt" data-cat="demo">
+            <a class="project-thumb" href="https://mauripy.github.io/demo-landing-pyme/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+              <img src="imagenes/demo-landing-pyme.jpg" width="960" height="600" alt="" loading="lazy" />
+            </a>
+            <div class="project-body">
+              <p class="project-meta"><span class="badge badge-demo">Demo</span> Landing para pyme</p>
               <h3>Horno Pajaritos</h3>
               <p>Landing de ejemplo para una panadería de barrio en Maipú, con carta de panes, encargos y pedido por WhatsApp.</p>
-              <p class="project-links">
-                <a href="https://mauripy.github.io/demo-landing-pyme/" target="_blank" rel="noopener noreferrer">
-                  Sitio demo
-                  <span class="sr-only"> de Horno Pajaritos (se abre en una pestaña nueva)</span>
-                </a>
-              </p>
+              <ul class="tags tags-sm"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+              <p class="project-links"><a href="https://mauripy.github.io/demo-landing-pyme/" target="_blank" rel="noopener noreferrer">Ver demo <span aria-hidden="true">↗</span><span class="sr-only"> de Horno Pajaritos (se abre en una pestaña nueva)</span></a></p>
+            </div>
+          </article>
+
+          <article class="project-card reveal tilt" data-cat="personal">
+            <a class="project-thumb thumb-browser" href="https://github.com/MauriPy/ProyectoIntegrador" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+              <span class="browser-bar"><i></i><i></i><i></i><span>kode-fu-pandas</span></span>
+              <span class="thumb-art art-kode"><span class="thumb-title">Kode Fu Pandas</span><span class="thumb-sub">Cohorte 15 · Generation</span></span>
+            </a>
+            <div class="project-body">
+              <p class="project-meta"><span class="badge">2024</span> Proyecto de equipo</p>
+              <h3>Kode Fu Pandas</h3>
+              <p>Sitio blog del equipo Kode Fu Pandas (Generation Chile): inicio, sobre nosotros, servicios y contacto.</p>
+              <ul class="tags tags-sm"><li>HTML</li><li>Bootstrap</li><li>JavaScript</li></ul>
+              <p class="project-links"><a href="https://github.com/MauriPy/ProyectoIntegrador" target="_blank" rel="noopener noreferrer">Código <span aria-hidden="true">↗</span><span class="sr-only"> (se abre en una pestaña nueva)</span></a></p>
+            </div>
+          </article>
+
+          <article class="project-card reveal tilt" data-cat="personal">
+            <div class="project-thumb thumb-browser" aria-hidden="true">
+              <span class="browser-bar"><i></i><i></i><i></i><span>Unreal Engine 4</span></span>
+              <span class="thumb-art art-game"><span class="runner"></span><span class="thumb-title">Infinite Runner</span><span class="thumb-sub">SERNAC · móvil</span></span>
+            </div>
+            <div class="project-body">
+              <p class="project-meta"><span class="badge">2019</span> Videojuego móvil</p>
+              <h3>Videojuego para SERNAC</h3>
+              <p>Infinite runner desarrollado de forma individual en Unreal Engine 4 para concientizar sobre reclamos que no son responsabilidad del SERNAC.</p>
+              <ul class="tags tags-sm"><li>Unreal Engine 4</li><li>Blueprints</li></ul>
             </div>
           </article>
         </div>
       </div>
     </section>
 
+    <!-- EDUCACIÓN -->
     <section class="section" id="educacion" aria-labelledby="educacion-titulo">
       <div class="section-inner">
-        <p class="section-kicker">Formación</p>
-        <h2 id="educacion-titulo">Educación</h2>
-        <ul class="edu-list">
-          <li>
-            <article class="edu-card">
-              <p class="item-meta">Agosto — Noviembre 2024</p>
-              <h3>Bootcamp JavaScript Full Stack</h3>
-              <p>Generation</p>
-            </article>
-          </li>
-          <li>
-            <article class="edu-card">
-              <p class="item-meta">Universidad Finis Terrae, Chile</p>
-              <h3>Ingeniería Civil en Informática y Telecomunicaciones</h3>
-            </article>
-          </li>
-        </ul>
+        <header class="section-head reveal">
+          <p class="kicker"><span>05</span> Formación</p>
+          <h2 id="educacion-titulo">Educación</h2>
+        </header>
+        <div class="edu-grid">
+          <article class="edu-card reveal spotlight" style="--i:0">
+            <div class="edu-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>
+            </div>
+            <p class="edu-date">mar 2018 — dic 2025</p>
+            <h3>Ingeniería Civil en Informática y Telecomunicaciones</h3>
+            <p class="edu-place">Universidad Finis Terrae</p>
+            <p class="badge">Egresado · tesis pendiente</p>
+          </article>
+          <article class="edu-card reveal spotlight" style="--i:1">
+            <div class="edu-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 6-6 6 6 6M16 6l6 6-6 6M14 4l-4 16"/></svg>
+            </div>
+            <p class="edu-date">ago 2024 — dic 2024</p>
+            <h3>Bootcamp Full Stack JavaScript</h3>
+            <p class="edu-place">Generation Chile</p>
+            <p class="badge">Proyecto integrador: Chelenko Lodge</p>
+          </article>
+        </div>
       </div>
     </section>
 
+    <!-- CONTACTO -->
     <section class="section section-contact" id="contacto" aria-labelledby="contacto-titulo">
+      <div class="contact-glow" aria-hidden="true"></div>
       <div class="section-inner">
-        <p class="section-kicker">Conversemos</p>
-        <h2 id="contacto-titulo">Contacto</h2>
-        <p class="section-intro">Puedes escribirme o llamarme. También está mi trabajo en GitHub.</p>
-        <ul class="contact-list">
-          <li>
-            <a href="mailto:mcaneoc@gmail.com">
-              <span class="contact-label">Correo</span>
-              <span class="contact-value">mcaneoc@gmail.com</span>
-            </a>
-          </li>
-          <li>
-            <a href="tel:+56975229468">
-              <span class="contact-label">Teléfono</span>
-              <span class="contact-value">+56 9 7522 9468</span>
-            </a>
-          </li>
-          <li>
-            <a href="https://github.com/MauriPy" target="_blank" rel="noopener noreferrer">
-              <span class="contact-label">GitHub</span>
-              <span class="contact-value">github.com/MauriPy</span>
-            </a>
-          </li>
+        <header class="section-head center reveal">
+          <p class="kicker"><span>06</span> Conversemos</p>
+          <h2 id="contacto-titulo" class="contact-title">¿Tienes un proyecto<br /><span class="gradient-text">en mente?</span></h2>
+          <p class="section-intro">Estoy disponible para nuevas oportunidades y proyectos freelance. Respondo rápido.</p>
+        </header>
+        <div class="contact-actions reveal">
+          <a class="btn btn-solid btn-lg magnetic" href="mailto:mcaneoc@gmail.com">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            Escríbeme
+          </a>
+          <button class="btn btn-ghost btn-lg copy-mail" type="button" data-mail="mcaneoc@gmail.com">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+            <span class="copy-label">Copiar correo</span>
+          </button>
+        </div>
+        <ul class="contact-list reveal">
+          <li><a href="mailto:mcaneoc@gmail.com" class="spotlight"><span class="contact-label">Correo</span><span class="contact-value">mcaneoc@gmail.com</span></a></li>
+          <li><a href="tel:+56975229468" class="spotlight"><span class="contact-label">Teléfono</span><span class="contact-value">+56 9 7522 9468</span></a></li>
+          <li><a href="https://www.linkedin.com/in/mauricio-alberto-caneo-catalan-577a2a258/" target="_blank" rel="noopener noreferrer" class="spotlight"><span class="contact-label">LinkedIn</span><span class="contact-value">Mauricio Caneo</span></a></li>
+          <li><a href="https://github.com/MauriPy" target="_blank" rel="noopener noreferrer" class="spotlight"><span class="contact-label">GitHub</span><span class="contact-value">MauriPy</span></a></li>
         </ul>
-        <p class="contact-cv">
-          <a class="btn btn-solid" href="MauricioCaneo_CV_2026.pdf" download>Descargar CV</a>
-        </p>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <p>© 2026 Mauricio Caneo Catalán. Santiago, Chile.</p>
-      <p class="footer-links">
-        <a href="https://github.com/MauriPy" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a class="footer-linkedin" href="https://www.linkedin.com/in/mauricio-alberto-caneo-catalan-577a2a258/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      </p>
+      <p>© <span class="year">2026</span> Mauricio Caneo Catalán · Santiago, Chile</p>
+      <a class="to-top" href="#inicio">Volver arriba <span aria-hidden="true">↑</span></a>
     </div>
   </footer>
 
+  <div class="toast" role="status" aria-live="polite"></div>
   <script src="script.js"></script>
 </body>
 </html>

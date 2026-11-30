@@ -6,9 +6,9 @@
   var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
   /* ---------- Intro ---------- */
-  requestAnimationFrame(function () {
-    requestAnimationFrame(function () { root.classList.add("is-loaded"); });
-  });
+  function markLoaded() { root.classList.add("is-loaded"); }
+  requestAnimationFrame(function () { requestAnimationFrame(markLoaded); });
+  setTimeout(markLoaded, 120); // respaldo si requestAnimationFrame se retrasa
 
   /* ---------- Año footer ---------- */
   var yearEl = document.querySelector(".year");
